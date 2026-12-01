@@ -7,15 +7,40 @@ on:
   workflow_dispatch:
 
 jobs:
-  check:
-    name: Syntax check
+  cli:
+    name: CLI
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Shell syntax
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check src
+
+      - name: Format
+        run: uv run ruff format --check src
+
+      - name: Smoke test
         run: |
-          find . -name '*.sh' -print -exec bash -n {} \;
+          uv run aoc --help
+          uv run aoc langs --plain
+          uv run aoc status --offline
+
+  solutions:
+    name: Solution syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wrapper syntax
+        run: bash -n aoc
 
       - name: C++ syntax
         run: |
@@ -29,4 +54,5 @@ jobs:
 
       - name: Python syntax
         run: |
-          find . -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+          find . -path ./src -prune -o -name '*.py' -print0 \
+            | xargs -0 -r python3 -m py_compile
