@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------
+# Secrets
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------
+# Puzzle data
+#
+# Advent of Code puzzle inputs and puzzle text are Eric Wastl's
+# property and should not be republished. Solutions are tracked,
+# the puzzle data that download.sh fetches is not.
+# ---------------------------------------------------------------
+input.txt
+[0-9][0-9][0-9][0-9]/*/input.txt
+[0-9][0-9][0-9][0-9]/*/README.md
+[0-9][0-9][0-9][0-9]/*/*.html
+
+# ---------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------
+solution
+a.out
+*.o
+*.obj
+*.exe
+*.out
+*.d
+
+# C / C++
+*.gch
+*.so
+*.dylib
+
+# Rust
+target/
+Cargo.lock
+
+# Go
+*.test
+
+# Java
+*.class
+
+# Haskell
+*.hi
+*.dyn_hi
+*.dyn_o
+dist-newstyle/
+.stack-work/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Node / TypeScript
+node_modules/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

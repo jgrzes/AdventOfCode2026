@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell syntax
+        run: |
+          find . -name '*.sh' -print -exec bash -n {} \;
+
+      - name: C++ syntax
+        run: |
+          find . -name '*.cpp' -print \
+            -exec g++ -std=c++20 -Wall -Wextra -fsyntax-only {} \;
+
+      - name: C syntax
+        run: |
+          find . -name '*.c' -print \
+            -exec gcc -std=c17 -Wall -Wextra -fsyntax-only {} \;
+
+      - name: Python syntax
+        run: |
+          find . -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
