@@ -10,12 +10,16 @@
 #
 # Advent of Code puzzle inputs and puzzle text are Eric Wastl's
 # property and should not be republished. Solutions are tracked,
-# the puzzle data that download.sh fetches is not.
+# the puzzle data that ./aoc fetches is not.
 # ---------------------------------------------------------------
 input.txt
 [0-9][0-9][0-9][0-9]/*/input.txt
 [0-9][0-9][0-9][0-9]/*/README.md
 [0-9][0-9][0-9][0-9]/*/*.html
+example.txt
+[0-9][0-9][0-9][0-9]/*/example.txt
+.aoc.json
+[0-9][0-9][0-9][0-9]/*/.aoc.json
 
 # ---------------------------------------------------------------
 # Build output
@@ -50,7 +54,10 @@ Cargo.lock
 dist-newstyle/
 .stack-work/
 
-# Python
+# Python / uv
+#
+# uv.lock is committed on purpose: it pins the CLI's dependencies so a
+# fresh clone resolves to the same versions.
 __pycache__/
 *.py[cod]
 .venv/
@@ -58,6 +65,9 @@ venv/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+*.egg-info/
+build/
+dist/
 
 # Node / TypeScript
 node_modules/
